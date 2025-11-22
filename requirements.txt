@@ -1,0 +1,19 @@
+# Tele-Kinetic Robot Arm Agent Dependencies
+
+# Computer Vision
+opencv-python>=4.8.0
+mediapipe>=0.10.0
+numpy>=1.24.0
+
+# AI/ML
+google-generativeai>=0.3.0
+pillow>=10.0.0
+
+# Robotics
+viam-sdk>=0.7.0
+
+# HTTP Client (async support for Fish Audio)
+httpx>=0.25.0
+
+# Python environment
+python-dotenv>=1.0.0
