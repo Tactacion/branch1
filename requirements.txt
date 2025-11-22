@@ -1,9 +1,14 @@
-# Tele-Kinetic Robot Arm Agent Dependencies
+# Baymax Robot Agent - Production-Grade Dependencies
 
 # Computer Vision
 opencv-python>=4.8.0
 mediapipe>=0.10.0
 numpy>=1.24.0
+
+# Advanced Object Detection
+ultralytics>=8.0.0  # YOLOv8 for real object detection
+torch>=2.0.0        # PyTorch for YOLO
+torchvision>=0.15.0
 
 # AI/ML
 google-generativeai>=0.3.0
@@ -14,6 +19,10 @@ viam-sdk>=0.7.0
 
 # HTTP Client (async support for Fish Audio)
 httpx>=0.25.0
+
+# Audio - Speech Recognition
+SpeechRecognition>=3.10.0
+PyAudio>=0.2.13
 
 # Python environment
 python-dotenv>=1.0.0

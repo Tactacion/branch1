@@ -7,12 +7,14 @@ __pycache__/
 venv/
 env/
 ENV/
+.venv/
 
 # IDE
 .vscode/
 .idea/
 *.swp
 *.swo
+.claude/
 
 # OS
 .DS_Store
@@ -24,6 +26,32 @@ Thumbs.db
 *.png
 snapshot_*
 
-# Environment
+# Environment & Secrets
 .env
+.env.local
 *.backup
+
+# Movement Logs & Data
+*.csv
+sim_movements.csv
+baymax_movements.csv
+
+# Model Weights
+*.pt
+yolov8n.pt
+
+# External Repos (don't commit these)
+calhacks2025/
+archive/
+
+# Backup Files
+*_BACKUP_*.py
+*_backup.py
+
+# Extra Documentation (keep only essential)
+FIXES_APPLIED.md
+LATENCY_FIXES.md
+BAYMAX_PRO_ENHANCED.md
+VIAM_SETUP_FIX.md
+PERFORMANCE_FIXES.md
+BOSTON_DYNAMICS_GRADE.md
