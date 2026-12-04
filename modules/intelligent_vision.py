@@ -121,16 +121,18 @@ class IntelligentVision:
 
         return frame
 
+    # opt: color table built once on the class - was rebuilt for every box on every displayed frame
+    _CLASS_COLORS = {
+        'person': (0, 255, 0),
+        'cup': (255, 0, 0),
+        'bottle': (0, 255, 255),
+        'cell phone': (255, 0, 255),
+        'book': (0, 165, 255),
+        'laptop': (255, 255, 0),
+    }
+
     def _get_color_for_class(self, class_name: str) -> Tuple[int, int, int]:
-        colors = {
-            'person': (0, 255, 0),
-            'cup': (255, 0, 0),
-            'bottle': (0, 255, 255),
-            'cell phone': (255, 0, 255),
-            'book': (0, 165, 255),
-            'laptop': (255, 255, 0),
-        }
-        return colors.get(class_name, (0, 0, 255))
+        return self._CLASS_COLORS.get(class_name, (0, 0, 255))
 
     def get_scene_description(self) -> str:
         if not self.detected_objects:
