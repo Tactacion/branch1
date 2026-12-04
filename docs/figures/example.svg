@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 448" width="920" height="448" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Example: with the hardcoded calibration the image center is the robot base, down in the image is forward for the robot, and only pixels within about 164 px of the center pass the reach check at the 100 mm target height. Pixel (400, 300) lands 93.75 mm forward and 125 mm to the right.">
+  <title>Where a pixel lands in the robot frame</title>
+  <desc>The 640 by 480 camera image drawn as a rectangle. The robot base sits at the image center, robot x points down the image and robot y points left. A circle of radius 164 px around the center marks the targets that pass the inverse kinematics reach check at a height of 100 mm. The example pixel (400, 300) is inside the circle. A table on the right lists the steps from the pixel to the robot coordinates.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#52514e"/>
+    </marker>
+  </defs>
+
+  <!-- background card: solid, so the figure also reads on a dark page -->
+  <rect x="0.5" y="0.5" width="919" height="447" rx="10" fill="#fcfcfb" stroke="#e1e0d9"/>
+
+  <!-- the camera image, 640x480 px drawn at 0.75 scale -->
+  <text x="40" y="40" font-size="12" fill="#898781">camera image</text>
+  <text x="520" y="40" text-anchor="end" font-size="12" fill="#52514e">640 x 480 px = 1000 x 750 mm at z = 100 mm</text>
+  <rect x="40" y="52" width="480" height="360" rx="4" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="50" y="70" font-size="12" fill="#898781">(0, 0)</text>
+  <text x="510" y="402" text-anchor="end" font-size="12" fill="#898781">(640, 480)</text>
+  <text x="510" y="70" text-anchor="end" font-size="12" fill="#52514e">outside: IK raises ValueError</text>
+
+  <!-- targets that pass the IK reach check at z = 100 mm: 163.9 px around the image center -->
+  <circle cx="280" cy="232" r="122.9" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="280" y="142" text-anchor="middle" font-size="12" fill="#52514e">IK reach at z = 100 mm</text>
+  <text x="280" y="159" text-anchor="middle" font-size="12" fill="#52514e">r = 256 mm = 164 px</text>
+
+  <!-- robot frame: base at the image center, x forward = down the image, y left = left in the image -->
+  <line x1="280" y1="232" x2="280" y2="304" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="280" y="322" text-anchor="middle" font-size="12" fill="#52514e">x forward</text>
+  <line x1="280" y1="232" x2="208" y2="232" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="208" y="222" font-size="12" fill="#52514e">y left</text>
+  <circle cx="280" cy="232" r="4.5" fill="#0b0b0b"/>
+  <text x="290" y="224" font-size="12" fill="#0b0b0b">robot base</text>
+
+  <!-- the example target: pixel (400, 300) -->
+  <circle cx="340" cy="277" r="5" fill="#2a78d6"/>
+  <text x="340" y="298" text-anchor="middle" font-size="12" fill="#0b0b0b">(400, 300)</text>
+
+  <!-- worked example -->
+  <rect x="552" y="52" width="344" height="360" rx="10" fill="#f9f9f7" stroke="#e1e0d9"/>
+  <text x="568" y="74" font-size="12" fill="#898781">pixel (400, 300), from the constants in the code</text>
+
+  <text x="568" y="112" font-size="12" fill="#52514e">offset from the image center</text>
+  <text x="880" y="112" text-anchor="end" font-size="12" font-family="Menlo, Consolas, monospace" fill="#0b0b0b">+80 px, +60 px</text>
+  <line x1="568" y1="126" x2="880" y2="126" stroke="#e1e0d9" stroke-width="1"/>
+
+  <text x="568" y="152" font-size="12" fill="#52514e">scale at z = 100 mm</text>
+  <text x="880" y="152" text-anchor="end" font-size="12" font-family="Menlo, Consolas, monospace" fill="#0b0b0b">1.5625 mm/px</text>
+  <line x1="568" y1="166" x2="880" y2="166" stroke="#e1e0d9" stroke-width="1"/>
+
+  <text x="568" y="192" font-size="12" fill="#52514e">robot x, forward</text>
+  <text x="880" y="192" text-anchor="end" font-size="12" font-family="Menlo, Consolas, monospace" fill="#0b0b0b">+93.75 mm</text>
+  <line x1="568" y1="206" x2="880" y2="206" stroke="#e1e0d9" stroke-width="1"/>
+
+  <text x="568" y="232" font-size="12" fill="#52514e">robot y, left</text>
+  <text x="880" y="232" text-anchor="end" font-size="12" font-family="Menlo, Consolas, monospace" fill="#0b0b0b">-125 mm</text>
+  <line x1="568" y1="246" x2="880" y2="246" stroke="#e1e0d9" stroke-width="1"/>
+
+  <text x="568" y="272" font-size="12" fill="#52514e">robot z, up</text>
+  <text x="880" y="272" text-anchor="end" font-size="12" font-family="Menlo, Consolas, monospace" fill="#0b0b0b">100 mm</text>
+  <line x1="568" y1="286" x2="880" y2="286" stroke="#e1e0d9" stroke-width="1"/>
+
+  <text x="568" y="312" font-size="12" fill="#52514e">distance from the base</text>
+  <text x="880" y="312" text-anchor="end" font-size="12" font-family="Menlo, Consolas, monospace" fill="#0b0b0b">156.25 mm</text>
+  <line x1="568" y1="326" x2="880" y2="326" stroke="#e1e0d9" stroke-width="1"/>
+
+  <text x="568" y="352" font-size="12" fill="#52514e">IK reach at z = 100 mm</text>
+  <text x="880" y="352" text-anchor="end" font-size="12" font-family="Menlo, Consolas, monospace" fill="#0b0b0b">256 mm</text>
+  <line x1="568" y1="366" x2="880" y2="366" stroke="#e1e0d9" stroke-width="1"/>
+
+  <text x="568" y="392" font-size="12" fill="#52514e">first tick at 16 ms</text>
+  <text x="880" y="392" text-anchor="end" font-size="12" font-family="Menlo, Consolas, monospace" fill="#0b0b0b">6.4 mm toward it</text>
+</svg>

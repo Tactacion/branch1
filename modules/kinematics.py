@@ -284,7 +284,8 @@ def get_instantaneous_controller_target(current_pos, target_pos, linear_speed, d
     distance_to_target = np.linalg.norm(direction_vector)
 
     # Already at target
-    if is_close_to_target(current_pos, target_pos, threshold_m=0.01):
+    # opt: reuse the distance computed above - is_close_to_target() redid the subtraction and norm on every tick
+    if distance_to_target <= 0.01:
         return target_pos
 
     # Calculate safe step size based on speed limit
