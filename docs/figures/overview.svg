@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 544" width="920" height="544" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Overview: webcam frames and a spoken command go through BaymaxPro to Gemini, and the decision that comes back drives the Viam arm, the spoken reply and the on-screen overlay.">
+  <title>Baymax overview</title>
+  <desc>Webcam frames reach the vision module and microphone audio reaches the audio module, which gets text from Google speech recognition. BaymaxPro sends the frame and the command to the brain module, which calls Gemini. The decision goes to the robot controller, which sends joint angles to the Viam arm, the reply is spoken through Fish Audio, and the annotated frame is drawn in an OpenCV window.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#52514e"/>
+    </marker>
+  </defs>
+
+  <!-- background card: solid, so the figure also reads on a dark page -->
+  <rect x="0.5" y="0.5" width="919" height="543" rx="10" fill="#fcfcfb" stroke="#e1e0d9"/>
+
+  <!-- row 1: local devices -->
+  <rect x="24" y="36" width="176" height="64" rx="8" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="112" y="64" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Webcam</text>
+  <text x="112" y="83" text-anchor="middle" font-size="12" fill="#52514e">640x480, camera index 0</text>
+
+  <rect x="488" y="36" width="176" height="64" rx="8" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="576" y="64" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Microphone</text>
+  <text x="576" y="83" text-anchor="middle" font-size="12" fill="#52514e">phrases up to 5 s</text>
+
+  <!-- row 2: vision and audio modules, with the two speech services next to audio -->
+  <rect x="24" y="140" width="176" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="112" y="168" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Vision</text>
+  <text x="112" y="187" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">intelligent_vision.py</text>
+
+  <rect x="256" y="140" width="176" height="64" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="344" y="168" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Google speech API</text>
+  <text x="344" y="187" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">recognize_google</text>
+
+  <rect x="488" y="140" width="176" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="576" y="168" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Audio</text>
+  <text x="576" y="187" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">audio.py</text>
+
+  <rect x="720" y="140" width="176" height="64" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="808" y="168" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Fish Audio TTS</text>
+  <text x="808" y="187" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">api.fish.audio/v1/tts</text>
+
+  <!-- row 3: the orchestrator -->
+  <rect x="24" y="244" width="872" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="460" y="272" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">BaymaxPro - six asyncio loops</text>
+  <text x="460" y="291" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">baymax_pro.py</text>
+
+  <!-- row 4: what the orchestrator drives -->
+  <rect x="24" y="348" width="176" height="64" rx="8" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="112" y="376" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">OpenCV window</text>
+  <text x="112" y="395" text-anchor="middle" font-size="12" fill="#52514e">boxes + arm overlay</text>
+
+  <rect x="256" y="348" width="176" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="344" y="376" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Brain</text>
+  <text x="344" y="395" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">intelligent_brain.py</text>
+
+  <rect x="488" y="348" width="176" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="576" y="376" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Robot control</text>
+  <text x="576" y="395" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">robot_control.py</text>
+
+  <!-- row 5: external model and arm -->
+  <rect x="256" y="452" width="176" height="64" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="344" y="480" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Gemini API</text>
+  <text x="344" y="499" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">gemini-2.0-flash-exp</text>
+
+  <rect x="488" y="452" width="176" height="64" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="576" y="480" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Viam arm</text>
+  <text x="576" y="499" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">adeept_arm</text>
+
+  <!-- arrows: devices into their modules -->
+  <line x1="112" y1="100" x2="112" y2="140" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="122" y="124" font-size="12" fill="#52514e">frames</text>
+
+  <line x1="576" y1="100" x2="576" y2="140" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="586" y="124" font-size="12" fill="#52514e">audio</text>
+
+  <!-- audio <-> Google speech recognition -->
+  <line x1="488" y1="161" x2="432" y2="161" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="460" y="153" text-anchor="middle" font-size="12" fill="#52514e">audio</text>
+  <line x1="432" y1="183" x2="488" y2="183" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="460" y="199" text-anchor="middle" font-size="12" fill="#52514e">text</text>
+
+  <!-- audio <-> Fish Audio -->
+  <line x1="664" y1="161" x2="720" y2="161" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="692" y="153" text-anchor="middle" font-size="12" fill="#52514e">text</text>
+  <line x1="720" y1="183" x2="664" y2="183" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="692" y="199" text-anchor="middle" font-size="12" fill="#52514e">mp3</text>
+
+  <!-- modules <-> orchestrator -->
+  <line x1="112" y1="204" x2="112" y2="244" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="122" y="228" font-size="12" fill="#52514e">frames, detections</text>
+
+  <line x1="565" y1="204" x2="565" y2="244" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="557" y="228" text-anchor="end" font-size="12" fill="#52514e">command text</text>
+  <line x1="587" y1="244" x2="587" y2="204" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="595" y="228" font-size="12" fill="#52514e">reply text</text>
+
+  <line x1="112" y1="308" x2="112" y2="348" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="122" y="332" font-size="12" fill="#52514e">draws</text>
+
+  <line x1="333" y1="308" x2="333" y2="348" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="325" y="332" text-anchor="end" font-size="12" fill="#52514e">frame + command</text>
+  <line x1="355" y1="348" x2="355" y2="308" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="363" y="332" font-size="12" fill="#52514e">decision</text>
+
+  <line x1="576" y1="308" x2="576" y2="348" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="586" y="332" font-size="12" fill="#52514e">target position</text>
+
+  <!-- brain <-> Gemini, robot control -> arm -->
+  <line x1="333" y1="412" x2="333" y2="452" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="325" y="436" text-anchor="end" font-size="12" fill="#52514e">prompt + image</text>
+  <line x1="355" y1="452" x2="355" y2="412" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="363" y="436" font-size="12" fill="#52514e">JSON</text>
+
+  <line x1="576" y1="412" x2="576" y2="452" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="586" y="436" font-size="12" fill="#52514e">joint angles</text>
+
+  <!-- legend: the three box kinds repeat -->
+  <rect x="720" y="396" width="14" height="14" rx="3" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="742" y="408" font-size="12" fill="#52514e">input or output</text>
+  <rect x="720" y="420" width="14" height="14" rx="3" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="742" y="432" font-size="12" fill="#52514e">code in this repo</text>
+  <rect x="720" y="444" width="14" height="14" rx="3" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="742" y="456" font-size="12" fill="#52514e">external API or robot</text>
+</svg>

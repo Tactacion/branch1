@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 444" width="920" height="444" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="How the arm is driven: a target pixel becomes a 3D target position, and each update pass moves the current position toward it by at most 0.4 m/s times dt, solves inverse kinematics and sends joint angles to the Viam arm.">
+  <title>From a target pixel to joint angles</title>
+  <desc>A target pixel from Gemini or from the tracked YOLO box is converted to a target position in the robot frame. Inside RobotController.update() a speed-limited step moves the current position toward the target, inverse kinematics turns the next position into joint angles, the result is kept as the new current position if inverse kinematics succeeds, and the joint angles go to the Viam arm. The arm overlay in the OpenCV window is drawn from the same current angles.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#52514e"/>
+    </marker>
+  </defs>
+
+  <!-- background card: solid, so the figure also reads on a dark page -->
+  <rect x="0.5" y="0.5" width="919" height="443" rx="10" fill="#fcfcfb" stroke="#e1e0d9"/>
+
+  <!-- group panel: one pass of RobotController.update() -->
+  <rect x="240" y="148" width="668" height="164" rx="10" fill="#f9f9f7" stroke="#e1e0d9"/>
+  <text x="256" y="170" font-size="12" fill="#898781">RobotController.update() - one pass</text>
+
+  <!-- row 1: setting the target -->
+  <rect x="24" y="40" width="176" height="64" rx="8" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="112" y="68" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Target pixel</text>
+  <text x="112" y="87" text-anchor="middle" font-size="12" fill="#52514e">Gemini pick or YOLO box</text>
+
+  <rect x="256" y="40" width="176" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="344" y="68" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Pixel to position</text>
+  <text x="344" y="87" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">pixel_to_robot_coords</text>
+
+  <rect x="488" y="40" width="176" height="64" rx="8" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="576" y="68" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Target position</text>
+  <text x="576" y="87" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">target_position</text>
+
+  <!-- row 2: inside update() -->
+  <rect x="256" y="188" width="176" height="64" rx="8" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="344" y="216" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Current position</text>
+  <text x="344" y="235" text-anchor="middle" font-size="12" fill="#52514e">and joint angles</text>
+
+  <rect x="488" y="188" width="176" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="576" y="216" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Speed-limited step</text>
+  <text x="576" y="235" text-anchor="middle" font-size="12" fill="#52514e">at most 0.4 m/s x dt</text>
+
+  <rect x="720" y="188" width="176" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="808" y="216" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Inverse kinematics</text>
+  <text x="808" y="235" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">kinematics.py</text>
+
+  <!-- row 3: where the result goes -->
+  <rect x="256" y="352" width="176" height="64" rx="8" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="344" y="380" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Arm overlay</text>
+  <text x="344" y="399" text-anchor="middle" font-size="12" fill="#52514e">in the OpenCV window</text>
+
+  <rect x="720" y="352" width="176" height="64" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="808" y="380" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Viam arm</text>
+  <text x="808" y="399" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">adeept_arm</text>
+
+  <!-- arrows: pixel -> target position -->
+  <line x1="200" y1="72" x2="256" y2="72" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="228" y="62" text-anchor="middle" font-size="12" fill="#52514e">x, y</text>
+
+  <line x1="432" y1="72" x2="488" y2="72" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="460" y="62" text-anchor="middle" font-size="12" fill="#52514e">x, y, z</text>
+
+  <line x1="576" y1="104" x2="576" y2="188" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="586" y="132" font-size="12" fill="#52514e">target</text>
+
+  <!-- arrows: one pass -->
+  <line x1="432" y1="220" x2="488" y2="220" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="460" y="210" text-anchor="middle" font-size="12" fill="#52514e">current</text>
+
+  <line x1="664" y1="220" x2="720" y2="220" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="692" y="210" text-anchor="middle" font-size="12" fill="#52514e">next</text>
+
+  <polyline points="784,252 784,284 368,284 368,252" fill="none" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="576" y="277" text-anchor="middle" font-size="12" fill="#52514e">kept as current if IK succeeds</text>
+
+  <!-- arrows: out of the pass -->
+  <line x1="320" y1="252" x2="320" y2="352" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="330" y="336" font-size="12" fill="#52514e">joint angles</text>
+
+  <line x1="832" y1="252" x2="832" y2="352" stroke="#52514e" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="822" y="336" text-anchor="end" font-size="12" fill="#52514e">6 joint angles</text>
+
+  <!-- legend: the four box kinds repeat, and the dashed arrow needs saying -->
+  <rect x="24" y="310" width="14" height="14" rx="3" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="46" y="322" font-size="12" fill="#52514e">input or output</text>
+  <rect x="24" y="334" width="14" height="14" rx="3" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="46" y="346" font-size="12" fill="#52514e">code in this repo</text>
+  <rect x="24" y="358" width="14" height="14" rx="3" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="46" y="370" font-size="12" fill="#52514e">state kept in memory</text>
+  <rect x="24" y="382" width="14" height="14" rx="3" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="46" y="394" font-size="12" fill="#52514e">external API or robot</text>
+  <line x1="22" y1="413" x2="40" y2="413" stroke="#52514e" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="46" y="418" font-size="12" fill="#52514e">sent as a task, not awaited</text>
+</svg>
